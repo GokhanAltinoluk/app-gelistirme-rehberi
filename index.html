@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 Günde Sıfırdan Profesyonel iOS & Android App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --bg2: #16161d;
+      --bg3: #1e1e2a;
+      --border: #2a2a3a;
+      --accent: #6366f1;
+      --accent2: #818cf8;
+      --green: #4ade80;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --sidebar-w: 260px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 56px;
+      background: rgba(15,15,19,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 24px;
+      gap: 12px;
+    }
+    .topbar-logo {
+      font-size: 18px; font-weight: 800;
+      background: linear-gradient(135deg,#6366f1,#a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .topbar-sub { font-size: 13px; color: var(--text3); }
+    .hamburger {
+      display: none; background: none; border: none;
+      color: var(--text); cursor: pointer; font-size: 22px;
+      margin-left: auto;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      padding-top: 56px;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: fixed;
+      top: 56px; bottom: 0; left: 0;
+      overflow-y: auto;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      padding: 24px 0 40px;
+      z-index: 90;
+      transition: transform .3s ease;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .sidebar-section { padding: 0 16px 8px; margin-bottom: 4px; }
+    .sidebar-label {
+      font-size: 10px; font-weight: 700; letter-spacing: .1em;
+      color: var(--text3); text-transform: uppercase;
+      padding: 0 8px 8px;
+    }
+
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 8px;
+      text-decoration: none; color: var(--text2);
+      font-size: 13.5px; font-weight: 500;
+      transition: all .15s;
+      cursor: pointer;
+    }
+    .nav-link:hover { background: var(--bg3); color: var(--text); }
+    .nav-link.active { background: rgba(99,102,241,.15); color: var(--accent2); }
+    .nav-link .badge {
+      margin-left: auto;
+      font-size: 10px; font-weight: 700;
+      background: rgba(99,102,241,.2); color: var(--accent2);
+      padding: 2px 6px; border-radius: 99px;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 860px;
+      padding: 48px 48px 120px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(167,139,250,.08));
+      border: 1px solid rgba(99,102,241,.3);
+      border-radius: 20px;
+      padding: 48px;
+      margin-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,.2), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      color: var(--accent2);
+      background: rgba(99,102,241,.15); border: 1px solid rgba(99,102,241,.3);
+      padding: 4px 12px; border-radius: 99px;
+      margin-bottom: 20px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 40px); font-weight: 800; line-height: 1.2;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg,#e2e8f0,#a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: 16px; color: var(--text2); max-width: 560px; line-height: 1.7; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .chip {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 500;
+      background: var(--bg3); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 99px; color: var(--text2);
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 72px;
+      scroll-margin-top: 76px;
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-badge {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+      font-weight: 800; font-size: 11px; text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .day-badge .num { font-size: 22px; line-height: 1; }
+    .section-header h2 { font-size: 24px; font-weight: 700; }
+    .section-header p { font-size: 14px; color: var(--text2); margin-top: 3px; }
+
+    /* ── CARD / BOX ── */
+    .card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 16px; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      position: relative;
+      background: #1a1a27;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-lang {
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--accent2); text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .code-dots { display: flex; gap: 6px; }
+    .code-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .code-dots span:nth-child(1) { background: #ff5f57; }
+    .code-dots span:nth-child(2) { background: #febc2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+
+    .code-wrap pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px 20px 20px !important;
+      background: transparent !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 13.5px !important;
+      line-height: 1.7 !important;
+      overflow-x: auto;
+    }
+
+    /* ── TERMINAL BLOCK ── */
+    .terminal {
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .terminal-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal-title { font-size: 12px; color: var(--text3); font-weight: 500; }
+    .terminal pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px; line-height: 1.8;
+      padding: 18px 20px;
+      color: var(--green);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .terminal .cmd { color: #e2e8f0; }
+    .terminal .comment { color: var(--text3); }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: var(--bg3); color: var(--text2);
+      font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+      padding: 12px 16px; text-align: left;
+    }
+    td { padding: 12px 16px; border-top: 1px solid var(--border); color: var(--text); }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .yes { color: var(--green); font-weight: 700; }
+    .no  { color: var(--red); font-weight: 700; }
+
+    /* ── CALLOUT ── */
+    .callout {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 20px; border-radius: 12px; margin: 16px 0;
+      font-size: 14px; line-height: 1.6;
+    }
+    .callout.info { background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.25); }
+    .callout.warn { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); color: #fde68a; }
+    .callout.tip  { background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.25); color: #bbf7d0; }
+    .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── STEP LIST ── */
+    .steps { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .step {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); color: white;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .step-content p { font-size: 13px; color: var(--text2); }
+
+    /* ── GRID ── */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+
+    /* ── PHONE MOCK ── */
+    .phone-row { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+    .phone {
+      width: 220px; flex-shrink: 0;
+      background: var(--bg3); border: 2px solid var(--border);
+      border-radius: 32px; overflow: hidden;
+      padding: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .phone-screen {
+      background: white; border-radius: 22px;
+      overflow: hidden; min-height: 380px;
+      display: flex; flex-direction: column;
+      font-size: 12px; color: #111;
+    }
+    .phone-notch {
+      background: black; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phone-notch-bar { width: 80px; height: 8px; background: #222; border-radius: 4px; }
+    .phone-header {
+      background: #007AFF; color: white;
+      padding: 12px 16px; font-size: 15px; font-weight: 700;
+    }
+    .phone-content { flex: 1; padding: 12px; background: #F2F2F7; }
+    .phone-card {
+      background: white; border-radius: 12px;
+      padding: 10px; margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+    .phone-card-img {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 60px; border-radius: 8px; margin-bottom: 6px;
+    }
+    .phone-card-title { font-size: 11px; font-weight: 700; color: #111; }
+    .phone-card-price { font-size: 10px; color: #007AFF; font-weight: 700; margin-top: 2px; }
+    .phone-nav {
+      background: white; border-top: 1px solid #E5E5EA;
+      display: flex; padding: 6px 0 10px;
+    }
+    .phone-nav-item {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-size: 9px; color: #8E8E93;
+    }
+    .phone-nav-item.active { color: #007AFF; }
+    .phone-nav-item span { font-size: 16px; }
+    .phone-label {
+      text-align: center; font-size: 12px; color: var(--text2);
+      margin-top: 8px; font-weight: 500;
+    }
+
+    /* ── FILE TREE ── */
+    .file-tree {
+      background: #1a1a27; border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; line-height: 1.9;
+      color: var(--text2);
+    }
+    .file-tree .folder { color: var(--yellow); }
+    .file-tree .file   { color: #a5f3fc; }
+    .file-tree .comment { color: var(--text3); font-style: italic; }
+
+    /* ── ROADMAP ── */
+    .roadmap { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+    .roadmap-item {
+      display: flex; gap: 0; align-items: stretch;
+    }
+    .roadmap-left {
+      display: flex; flex-direction: column; align-items: center;
+      width: 48px; flex-shrink: 0;
+    }
+    .roadmap-circle {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; z-index: 1;
+    }
+    .roadmap-line { width: 2px; flex: 1; background: var(--border); }
+    .roadmap-item:last-child .roadmap-line { display: none; }
+    .roadmap-content {
+      padding: 0 0 28px 16px; flex: 1;
+    }
+    .roadmap-day { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .roadmap-title { font-size: 16px; font-weight: 700; margin: 2px 0 6px; }
+    .roadmap-desc { font-size: 13px; color: var(--text2); }
+    .roadmap-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(255,255,255,.06); color: var(--text2);
+    }
+
+    /* ── CHECKLIST ── */
+    .checklist { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+    .check-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--text2);
+    }
+    .check-item::before {
+      content: '✓';
+      width: 22px; height: 22px; border-radius: 6px;
+      background: rgba(74,222,128,.15); color: var(--green);
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── INLINE CODE ── */
+    code:not([class]) {
+      background: rgba(99,102,241,.15); color: var(--accent2);
+      padding: 2px 7px; border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-row { margin-bottom: 14px; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+    .progress-bar { height: 6px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#6366f1,#a78bfa); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 32px 20px 80px; }
+      .hamburger { display: block; }
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      .hero { padding: 32px 24px; }
+      .phone-row { justify-content: center; }
+    }
+    @media (max-width: 540px) {
+      .main { padding: 24px 16px 80px; }
+      .section-header h2 { font-size: 20px; }
+    }
+
+    /* ── OVERLAY ── */
+    .overlay {
+      display: none; position: fixed; inset: 0; z-index: 85;
+      background: rgba(0,0,0,.6); backdrop-filter: blur(2px);
+    }
+    .overlay.show { display: block; }
+
+    /* ── SCROLLTOP ── */
+    .scroll-top {
+      position: fixed; bottom: 28px; right: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: white;
+      border: none; cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(99,102,241,.4);
+      transition: opacity .2s, transform .2s;
+      opacity: 0; pointer-events: none; z-index: 200;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <span class="topbar-logo">📱 App Rehberi</span>
+  <span class="topbar-sub">10 Günde iOS & Android</span>
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="Menü">☰</button>
+</header>
+
+<!-- OVERLAY (mobile) -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Başlangıç</div>
+      <a class="nav-link" onclick="scrollTo('hero')">🏠 Giriş & Karar</a>
+      <a class="nav-link" onclick="scrollTo('ozet')">🗺️ 10 Günlük Özet</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Müfredat</div>
+      <a class="nav-link" onclick="scrollTo('gun1')">Gün 1 — Kurulum <span class="badge">Başlangıç</span></a>
+      <a class="nav-link" onclick="scrollTo('gun2')">Gün 2 — React Temeli</a>
+      <a class="nav-link" onclick="scrollTo('gun3')">Gün 3 — Navigasyon</a>
+      <a class="nav-link" onclick="scrollTo('gun4')">Gün 4 — UI Tasarım</a>
+      <a class="nav-link" onclick="scrollTo('gun5')">Gün 5 — PWA</a>
+      <a class="nav-link" onclick="scrollTo('gun6')">Gün 6 — Veri</a>
+      <a class="nav-link" onclick="scrollTo('gun7')">Gün 7 — Deploy</a>
+      <a class="nav-link" onclick="scrollTo('gun8')">Gün 8 — Mobil UX</a>
+      <a class="nav-link" onclick="scrollTo('gun9')">Gün 9 — Claude Code</a>
+      <a class="nav-link" onclick="scrollTo('gun10')">Gün 10 — Canlıya Al</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Hızlı Başlangıç</div>
+      <a class="nav-link" onclick="scrollTo('ilk3')">⚡ İlk 3 Komut</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero" id="hero">
+      <div class="hero-tag">📱 Türkçe Rehber · 2026</div>
+      <h1>10 Günde Sıfırdan<br/>Profesyonel iOS & Android App</h1>
+      <p>Hiç uygulama yazmadan başlayıp, 10 gün sonunda GitHub Pages'te canlı çalışan, iOS ve Android'de kurulabilir bir app sahibi olacaksın. Sunucu yok, uygulama mağazası yok — saf web teknolojisi.</p>
+      <div class="hero-chips">
+        <span class="chip">⚛️ React</span>
+        <span class="chip">🎨 Tailwind CSS</span>
+        <span class="chip">📱 PWA</span>
+        <span class="chip">🚀 GitHub Pages</span>
+        <span class="chip">🤖 Claude Code</span>
+        <span class="chip">💰 Ücretsiz</span>
+      </div>
+    </div>
+
+    <!-- NEDEN PWA -->
+    <section class="section" id="karar">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(99,102,241,.15);color:#a78bfa;">
+          <span style="font-size:22px">🤔</span>
+        </div>
+        <div>
+          <h2>Neden Bu Teknolojiyi Seçiyoruz?</h2>
+          <p>GitHub Pages + iOS + Android = PWA (Progressive Web App)</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Özellik</th>
+              <th>PWA ← Bizim Seçimiz</th>
+              <th>React Native</th>
+              <th>Flutter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>GitHub Pages'te çalışır</td><td class="yes">✓ Evet</td><td class="no">✗ Hayır</td><td class="no">✗ Hayır</td></tr>
+            <tr><td>Sunucu gerekmez</td><td class="yes">✓ Evet</td><td class="no">✗ Hayır</td><td class="no">✗ Hayır</td></tr>
+            <tr><td>iOS + Android</td><td class="yes">✓ Evet</td><td class="yes">✓ Evet</td><td class="yes">✓ Evet</td></tr>
+            <tr><td>Ana ekrana eklenir</td><td class="yes">✓ Evet</td><td class="yes">✓ Evet</td><td class="yes">✓ Evet</td></tr>
+            <tr><td>Offline çalışır</td><td class="yes">✓ Evet</td><td class="yes">✓ Evet</td><td class="yes">✓ Evet</td></tr>
+            <tr><td>Öğrenme süresi</td><td style="color:var(--green);font-weight:700">10 Gün</td><td style="color:var(--yellow)">3–6 Ay</td><td style="color:var(--yellow)">3–6 Ay</td></tr>
+            <tr><td>Ücretsiz yayınlama</td><td class="yes">✓ Evet</td><td class="no">✗ Ücretli</td><td class="no">✗ Ücretli</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <div><strong>PWA nedir?</strong> Normal bir web sitesi gibi görünür ama telefona "app gibi" kurulabilir. URL bar'ı kaybolur, ana ekranda ikonu olur, offline çalışır. Instagram, Twitter, Pinterest hepsi PWA olarak da erişilebilir.</div>
+      </div>
+    </section>
+
+    <!-- ÖZET -->
+    <section class="section" id="ozet">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(251,191,36,.1);color:#fbbf24;">
+          <span style="font-size:22px">🗺️</span>
+        </div>
+        <div>
+          <h2>10 Günlük Yol Haritası</h2>
+          <p>Günlük 2–3 saat ayırman yeterli</p>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#6366f1;color:white">1</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 1</div><div class="roadmap-title">Ortam Kurulumu + İlk Proje</div><div class="roadmap-desc">Node.js, React, GitHub bağlantısı. Tarayıcıda ilk uygulamanı görürsün.</div><div class="roadmap-tags"><span class="tag">Node.js</span><span class="tag">npm</span><span class="tag">create-react-app</span><span class="tag">git</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#8b5cf6;color:white">2</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 2</div><div class="roadmap-title">React Temelleri</div><div class="roadmap-desc">Component, State, useEffect. Her şeyin nasıl çalıştığını anlarsın.</div><div class="roadmap-tags"><span class="tag">JSX</span><span class="tag">useState</span><span class="tag">useEffect</span><span class="tag">props</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#a855f7;color:white">3</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 3</div><div class="roadmap-title">Sayfalar ve Alt Navigasyon</div><div class="roadmap-desc">Birden fazla sayfa, mobil alt menü bar'ı, sayfa geçişleri.</div><div class="roadmap-tags"><span class="tag">React Router</span><span class="tag">Bottom Nav</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#ec4899;color:white">4</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 4</div><div class="roadmap-title">Profesyonel UI Tasarımı</div><div class="roadmap-desc">Tailwind CSS ile gerçek app görünümü. Kartlar, butonlar, renkler.</div><div class="roadmap-tags"><span class="tag">Tailwind CSS</span><span class="tag">Responsive</span><span class="tag">Mobile-first</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#f43f5e;color:white">5</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 5</div><div class="roadmap-title">PWA: Gerçek App'e Dönüşüm</div><div class="roadmap-desc">manifest.json, ikonlar, offline destek. Artık telefona kurulabiliyor.</div><div class="roadmap-tags"><span class="tag">manifest.json</span><span class="tag">Service Worker</span><span class="tag">İkon</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#f97316;color:white">6</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 6</div><div class="roadmap-title">Veri Yönetimi</div><div class="roadmap-desc">LocalStorage ile sunucusuz veri saklama, Context API ile global state.</div><div class="roadmap-tags"><span class="tag">LocalStorage</span><span class="tag">Context API</span><span class="tag">Custom Hooks</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#eab308;color:white">7</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 7</div><div class="roadmap-title">GitHub Pages'e Deploy</div><div class="roadmap-desc">Site canlıya alınıyor. Otomatik CI/CD ile her push'ta güncellenir.</div><div class="roadmap-tags"><span class="tag">gh-pages</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#22c55e;color:white">8</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 8</div><div class="roadmap-title">Mobil UX Detayları</div><div class="roadmap-desc">iOS çentiği, touch feedback, smooth scroll, skeleton loading.</div><div class="roadmap-tags"><span class="tag">Safe Area</span><span class="tag">Touch</span><span class="tag">Skeleton</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#06b6d4;color:white">9</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 9</div><div class="roadmap-title">Claude Code ile Hızlı Geliştirme</div><div class="roadmap-desc">AI destekli geliştirme, gerçek uygulama projesi.</div><div class="roadmap-tags"><span class="tag">Claude Code</span><span class="tag">Proje</span></div></div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-left"><div class="roadmap-circle" style="background:#3b82f6;color:white">10</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-day">Gün 10</div><div class="roadmap-title">Test, Optimize, Canlıya Al</div><div class="roadmap-desc">Son kontroller, performans, iOS + Android test. Bitti!</div><div class="roadmap-tags"><span class="tag">Test</span><span class="tag">Performans</span><span class="tag">Launch</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 1 -->
+    <section class="section" id="gun1">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(99,102,241,.15);color:#a78bfa;">
+          <span class="num">01</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Ortam Kurulumu + İlk Proje</h2>
+          <p>Node.js kur, ilk React PWA'nı oluştur, GitHub'a bağla</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔧 1. Node.js Kurulumu</h3>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><h4>nodejs.org adresine git</h4><p>LTS (Long Term Support) sürümünü indir. 2026 itibarıyla v22.x olmalı.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Kurulum sihirbazını çalıştır</h4><p>Next → Next → Install. Tüm seçenekler varsayılanda kalabilir.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Terminalde doğrula</h4><p>Claude Code veya Windows Terminal'i aç, aşağıdaki komutları çalıştır.</p></div></div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+          <pre><span class="comment"># Versiyon kontrol</span>
+<span class="cmd">node --version</span>   <span class="comment">→ v22.x.x çıkmalı</span>
+<span class="cmd">npm --version</span>    <span class="comment">→ 10.x.x çıkmalı</span></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚛️ 2. İlk React PWA Projesini Oluştur</h3>
+        <div class="terminal">
+          <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+          <pre><span class="comment"># Projeyi oluştur (1-2 dakika sürer)</span>
+<span class="cmd">npx create-react-app benim-app --template cra-template-pwa</span>
+
+<span class="comment"># Klasöre gir</span>
+<span class="cmd">cd benim-app</span>
+
+<span class="comment"># Başlat</span>
+<span class="cmd">npm start</span>
+
+<span class="comment">→ Tarayıcı otomatik açılır: http://localhost:3000</span></pre>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">✅</span>
+          <div>Tarayıcıda dönen React logosu görüyorsan kurulum başarılı! Bu ekranı görmek için internete bağlı olmak gerekmez.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📁 3. Proje Klasör Yapısı</h3>
+        <div class="file-tree">
+<span class="folder">benim-app/</span>
+├── <span class="folder">public/</span>
+│   ├── <span class="file">index.html</span>        <span class="comment">← Ana HTML dosyası</span>
+│   ├── <span class="file">manifest.json</span>     <span class="comment">← PWA ayarları</span>
+│   └── <span class="folder">icons/</span>            <span class="comment">← App ikonları</span>
+├── <span class="folder">src/</span>
+│   ├── <span class="file">index.js</span>          <span class="comment">← Başlangıç noktası</span>
+│   ├── <span class="file">App.js</span>            <span class="comment">← Ana component</span>
+│   ├── <span class="folder">pages/</span>            <span class="comment">← Her sayfa ayrı dosya</span>
+│   ├── <span class="folder">components/</span>       <span class="comment">← Tekrar kullanılan parçalar</span>
+│   └── <span class="file">index.css</span>         <span class="comment">← Global stiller</span>
+└── <span class="file">package.json</span>          <span class="comment">← Proje bağımlılıkları</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🐙 4. GitHub'a Bağla</h3>
+        <div class="terminal">
+          <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+          <pre><span class="cmd">git init</span>
+<span class="cmd">git add .</span>
+<span class="cmd">git commit -m "İlk commit"</span>
+<span class="cmd">gh repo create benim-app --public --push --source=.</span>
+
+<span class="comment">→ GitHub'da repo oluştu ve kod yüklendi!</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 2 -->
+    <section class="section" id="gun2">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(139,92,246,.15);color:#c4b5fd;">
+          <span class="num">02</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>React Temelleri</h2>
+          <p>Component, State, Props ve useEffect — her şeyin özü</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <div><strong>En Önemli Gün.</strong> Bugün öğreneceklerin olmadan hiçbir şey yapamazsın. Saatlerce çalışmaya değer.</div>
+      </div>
+
+      <div class="card">
+        <h3>🧩 Kavram 1: Component — Her şey bir parça</h3>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:16px">Telefon ekranını parçalara böl. Her parça = 1 Component = 1 .js dosyası</p>
+
+        <div class="phone-row">
+          <div>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+                <div class="phone-header">🛍️ Mağaza</div>
+                <div class="phone-content">
+                  <div style="font-size:10px;color:#8E8E93;margin-bottom:6px">Öne Çıkanlar</div>
+                  <div class="phone-card">
+                    <div class="phone-card-img"></div>
+                    <div class="phone-card-title">iPhone 15 Pro</div>
+                    <div class="phone-card-price">₺45.000</div>
+                  </div>
+                  <div class="phone-card">
+                    <div class="phone-card-img" style="background:linear-gradient(135deg,#f093fb,#f5576c)"></div>
+                    <div class="phone-card-title">Samsung S24</div>
+                    <div class="phone-card-price">₺32.000</div>
+                  </div>
+                </div>
+                <div class="phone-nav">
+                  <div class="phone-nav-item active"><span>🏠</span>Ana</div>
+                  <div class="phone-nav-item"><span>🔍</span>Ara</div>
+                  <div class="phone-nav-item"><span>👤</span>Profil</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-label">Gerçek Uygulama</div>
+          </div>
+          <div style="flex:1;min-width:200px">
+            <div style="font-size:13px;color:var(--text2);line-height:2">
+              <div style="background:rgba(99,102,241,.1);border-left:3px solid #6366f1;padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:8px">
+                <strong style="color:#a78bfa">Header Component</strong><br/>
+                <span style="font-size:12px">src/components/Header.js</span>
+              </div>
+              <div style="background:rgba(236,72,153,.1);border-left:3px solid #ec4899;padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:8px">
+                <strong style="color:#f9a8d4">Card Component</strong><br/>
+                <span style="font-size:12px">src/components/Card.js</span>
+              </div>
+              <div style="background:rgba(34,197,94,.1);border-left:3px solid #22c55e;padding:8px 12px;border-radius:0 8px 8px 0">
+                <strong style="color:#86efac">AltNav Component</strong><br/>
+                <span style="font-size:12px">src/components/AltNav.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ JSX — src/components/Card.js</span></div>
+          <pre><code class="language-jsx">function Card({ baslik, resim, fiyat }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;img src={resim} alt={baslik} /&gt;
+      &lt;h2&gt;{baslik}&lt;/h2&gt;
+      &lt;p&gt;₺{fiyat}&lt;/p&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default Card</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ JSX — App.js içinde kullanım</span></div>
+          <pre><code class="language-jsx">import Card from './components/Card'
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Card baslik="iPhone 15" resim="foto.jpg" fiyat="45000" /&gt;
+      &lt;Card baslik="Samsung S24" resim="foto2.jpg" fiyat="32000" /&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔄 Kavram 2: State — Değişen veriler</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ useState</span></div>
+          <pre><code class="language-jsx">import { useState } from 'react'
+
+function Sayac() {
+  // [şuanki değer, değiştirme fonksiyonu] = useState(başlangıç)
+  const [sayi, setSayi] = useState(0)
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Sayı: {sayi}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setSayi(sayi + 1)}&gt;Artır&lt;/button&gt;
+      &lt;button onClick={() =&gt; setSayi(sayi - 1)}&gt;Azalt&lt;/button&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+        </div>
+        <div class="callout info">
+          <span class="callout-icon">💡</span>
+          <div><strong>Kural:</strong> State değişince React sayfayı otomatik günceller. <code>sayi = 5</code> yazmak işe yaramaz, mutlaka <code>setSayi(5)</code> kullanmalısın.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚡ Kavram 3: useEffect — Sayfa açılınca çalışır</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ useEffect</span></div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react'
+
+function HavaDurumu() {
+  const [hava, setHava] = useState(null)
+
+  useEffect(() => {
+    // Sayfa açılınca burası çalışır
+    fetch('https://api.example.com/hava')
+      .then(res => res.json())
+      .then(data => setHava(data))
+  }, [])  // [] = sadece bir kez çalış
+
+  if (!hava) return &lt;div&gt;Yükleniyor...&lt;/div&gt;
+  return &lt;div&gt;Sıcaklık: {hava.sicaklik}°C&lt;/div&gt;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 3 -->
+    <section class="section" id="gun3">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(168,85,247,.15);color:#d8b4fe;">
+          <span class="num">03</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Sayfalar ve Alt Navigasyon</h2>
+          <p>React Router ile çok sayfalı mobil uygulama</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📦 React Router Kurulumu</h3>
+        <div class="terminal">
+          <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+          <pre><span class="cmd">npm install react-router-dom</span></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗺️ Sayfa Yapısı</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ App.js — Tüm sayfa yapısı</span></div>
+          <pre><code class="language-jsx">import { HashRouter, Routes, Route } from 'react-router-dom'
+import AnaSayfa from './pages/AnaSayfa'
+import Arama from './pages/Arama'
+import Profil from './pages/Profil'
+import AltNav from './components/AltNav'
+
+function App() {
+  return (
+    &lt;HashRouter&gt;
+      {/* İçerik alanı — alt nav kadar padding */}
+      &lt;div style={{ paddingBottom: '70px' }}&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;AnaSayfa /&gt;} /&gt;
+          &lt;Route path="/arama" element={&lt;Arama /&gt;} /&gt;
+          &lt;Route path="/profil" element={&lt;Profil /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+      &lt;AltNav /&gt;
+    &lt;/HashRouter&gt;
+  )
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📱 Alt Navigasyon Bileşeni</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ src/components/AltNav.js</span></div>
+          <pre><code class="language-jsx">import { Link, useLocation } from 'react-router-dom'
+
+const linkler = [
+  { yol: '/',       ikon: '🏠', etiket: 'Ana'    },
+  { yol: '/arama',  ikon: '🔍', etiket: 'Ara'    },
+  { yol: '/profil', ikon: '👤', etiket: 'Profil' },
+]
+
+function AltNav() {
+  const { pathname } = useLocation()
+
+  return (
+    &lt;nav style={{
+      position: 'fixed', bottom: 0, left: 0, right: 0,
+      background: 'white', borderTop: '1px solid #eee',
+      display: 'flex', height: '70px',
+      paddingBottom: 'env(safe-area-inset-bottom)',
+    }}&gt;
+      {linkler.map(link =&gt; (
+        &lt;Link key={link.yol} to={link.yol} style={{
+          flex: 1, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          textDecoration: 'none',
+          color: pathname === link.yol ? '#007AFF' : '#8E8E93',
+          fontWeight: pathname === link.yol ? 'bold' : 'normal',
+        }}&gt;
+          &lt;span style={{ fontSize: '24px' }}&gt;{link.ikon}&lt;/span&gt;
+          &lt;span style={{ fontSize: '12px' }}&gt;{link.etiket}&lt;/span&gt;
+        &lt;/Link&gt;
+      ))}
+    &lt;/nav&gt;
+  )
+}
+
+export default AltNav</code></pre>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>HashRouter kullan!</strong> GitHub Pages'te normal BrowserRouter çalışmaz. HashRouter kullanırsan URL şöyle görünür: <code>site.com/#/profil</code> — bu normaldir.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 4 -->
+    <section class="section" id="gun4">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(236,72,153,.12);color:#f9a8d4;">
+          <span class="num">04</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Profesyonel UI Tasarımı</h2>
+          <p>Tailwind CSS ile hızlı, güzel, mobil uyumlu tasarım</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎨 Tailwind CSS Kurulumu</h3>
+        <div class="terminal">
+          <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+          <pre><span class="cmd">npm install -D tailwindcss postcss autoprefixer</span>
+<span class="cmd">npx tailwindcss init -p</span></pre>
+        </div>
+
+        <p style="font-size:14px;color:var(--text2);margin:16px 0 8px"><code>tailwind.config.js</code> dosyasını şöyle düzenle:</p>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JS — tailwind.config.js</span></div>
+          <pre><code class="language-js">module.exports = {
+  content: ["./src/**/*.{js,jsx}"],
+  theme: { extend: {} },
+  plugins: [],
+}</code></pre>
+        </div>
+
+        <p style="font-size:14px;color:var(--text2);margin:16px 0 8px"><code>src/index.css</code> başına ekle:</p>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS — src/index.css</span></div>
+          <pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📱 Mobil Kart Tasarımı</h3>
+
+        <div class="phone-row">
+          <div>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+                <div class="phone-header">Ürünler</div>
+                <div class="phone-content">
+                  <div class="phone-card">
+                    <div class="phone-card-img"></div>
+                    <div class="phone-card-title">iPhone 15 Pro</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+                      <div class="phone-card-price">₺45.000</div>
+                      <div style="background:#007AFF;color:white;font-size:9px;padding:3px 8px;border-radius:6px">Sepete</div>
+                    </div>
+                  </div>
+                  <div class="phone-card">
+                    <div class="phone-card-img" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"></div>
+                    <div class="phone-card-title">MacBook Air</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+                      <div class="phone-card-price">₺52.000</div>
+                      <div style="background:#007AFF;color:white;font-size:9px;padding:3px 8px;border-radius:6px">Sepete</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone-nav">
+                  <div class="phone-nav-item active"><span>🏠</span>Ana</div>
+                  <div class="phone-nav-item"><span>🔍</span>Ara</div>
+                  <div class="phone-nav-item"><span>👤</span>Profil</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-label">Kart Tasarımı</div>
+          </div>
+
+          <div style="flex:1;min-width:240px">
+            <div class="code-wrap" style="margin:0">
+              <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ Tailwind Kart</span></div>
+              <pre><code class="language-jsx">function UrunKarti({ isim, fiyat, resim }) {
+  return (
+    &lt;div className="bg-white rounded-2xl
+                    shadow-md overflow-hidden
+                    mx-4 mb-4"&gt;
+      &lt;img
+        src={resim} alt={isim}
+        className="w-full h-48 object-cover"
+      /&gt;
+      &lt;div className="p-4"&gt;
+        &lt;h3 className="text-lg font-semibold"&gt;
+          {isim}
+        &lt;/h3&gt;
+        &lt;div className="flex justify-between mt-3"&gt;
+          &lt;span className="text-2xl font-bold
+                           text-blue-600"&gt;
+            ₺{fiyat}
+          &lt;/span&gt;
+          &lt;button className="bg-blue-600 text-white
+                              px-4 py-2 rounded-xl
+                              active:scale-95
+                              transition-transform"&gt;
+            Sepete Ekle
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎨 Profesyonel Renk Sistemi</h3>
+        <div class="grid2">
+          <div style="background:#007AFF;border-radius:10px;padding:16px;color:white">
+            <div style="font-size:12px;opacity:.7">iOS Mavi</div>
+            <div style="font-size:18px;font-weight:700">#007AFF</div>
+            <div style="font-size:12px;margin-top:4px">Ana aksiyon rengi</div>
+          </div>
+          <div style="background:#34C759;border-radius:10px;padding:16px;color:white">
+            <div style="font-size:12px;opacity:.7">iOS Yeşil</div>
+            <div style="font-size:18px;font-weight:700">#34C759</div>
+            <div style="font-size:12px;margin-top:4px">Başarı, onay</div>
+          </div>
+          <div style="background:#FF3B30;border-radius:10px;padding:16px;color:white">
+            <div style="font-size:12px;opacity:.7">iOS Kırmızı</div>
+            <div style="font-size:18px;font-weight:700">#FF3B30</div>
+            <div style="font-size:12px;margin-top:4px">Silme, hata</div>
+          </div>
+          <div style="background:#F2F2F7;border-radius:10px;padding:16px;color:#111;border:1px solid #E5E5EA">
+            <div style="font-size:12px;color:#8E8E93">iOS Arka Plan</div>
+            <div style="font-size:18px;font-weight:700;color:#111">#F2F2F7</div>
+            <div style="font-size:12px;color:#8E8E93;margin-top:4px">Sayfa arka planı</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 5 -->
+    <section class="section" id="gun5">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(244,63,94,.12);color:#fda4af;">
+          <span class="num">05</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>PWA: Gerçek App'e Dönüşüm</h2>
+          <p>Manifest, ikonlar, offline destek — telefona kurulabilir hale gel</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 manifest.json — App Kimliği</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JSON — public/manifest.json</span></div>
+          <pre><code class="language-json">{
+  "short_name": "BenimApp",
+  "name": "Benim Harika Uygulamam",
+  "description": "Bu uygulama harika şeyler yapar",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#007AFF"
+}</code></pre>
+        </div>
+        <div class="callout info">
+          <span class="callout-icon">💡</span>
+          <div><code>"display": "standalone"</code> sayesinde tarayıcı barı gizlenir. Uygulama tam native app gibi görünür.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🖼️ İkon Oluşturma</h3>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><h4>canva.com'da 1024x1024 kare tasarım yap</h4><p>App ikonun. Sade, net bir tasarım. PNG olarak indir.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><h4>realfavicongenerator.net adresine git</h4><p>İndir PNG'yi yükle → tüm boyutlar otomatik üretilir (192px, 512px, vs.)</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><h4>public/icons/ klasörüne koy</h4><p>İndirilen dosyaları bu klasöre taşı. manifest.json zaten oraya bakıyor.</p></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📴 Offline Destek — Service Worker'ı Aktifleştir</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ src/index.js — 1 satır değişiklik</span></div>
+          <pre><code class="language-js">// Bunu bul:
+serviceWorkerRegistration.unregister()
+
+// Buna çevir:
+serviceWorkerRegistration.register()</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📱 iOS ve Android'de Kurulum</h3>
+        <div class="grid2">
+          <div style="background:var(--bg3);border-radius:12px;padding:16px">
+            <div style="font-size:20px;margin-bottom:8px">🍎 iPhone (iOS Safari)</div>
+            <ol style="font-size:13px;color:var(--text2);padding-left:18px;line-height:2">
+              <li>Safari'de siteyi aç</li>
+              <li>Alt toolbar'daki Paylaş ikonuna bas</li>
+              <li>"Ana Ekrana Ekle" seç</li>
+              <li>Ad ver → Ekle</li>
+            </ol>
+          </div>
+          <div style="background:var(--bg3);border-radius:12px;padding:16px">
+            <div style="font-size:20px;margin-bottom:8px">🤖 Android (Chrome)</div>
+            <ol style="font-size:13px;color:var(--text2);padding-left:18px;line-height:2">
+              <li>Chrome'da siteyi aç</li>
+              <li>Üst sağ ⋮ menüsüne bas</li>
+              <li>"Ana ekrana ekle" seç</li>
+              <li>Kur</li>
+            </ol>
+          </div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">🎉</span>
+          <div>Kurulumdan sonra uygulama URL bar olmadan, tam ekran açılır. Ana ekranda ikonun görünür. Tamamen native app gibi!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 6 -->
+    <section class="section" id="gun6">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(249,115,22,.12);color:#fdba74;">
+          <span class="num">06</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Veri Yönetimi</h2>
+          <p>Sunucusuz veri saklama: LocalStorage + Context API</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💾 LocalStorage — Sunucusuz Veri Saklama</h3>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:16px">Kullanıcının telefon/bilgisayar hafızasında saklanan veri. Uygulama kapanınca silinmez.</p>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JS — Temel Kullanım</span></div>
+          <pre><code class="language-js">// Kaydetme
+localStorage.setItem('kullanici', JSON.stringify({
+  ad: 'Ahmet',
+  email: 'ahmet@gmail.com'
+}))
+
+// Okuma
+const kullanici = JSON.parse(localStorage.getItem('kullanici'))
+
+// Silme
+localStorage.removeItem('kullanici')</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🪝 Custom Hook ile Temiz Kullanım</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ src/hooks/useLocalStorage.js</span></div>
+          <pre><code class="language-jsx">import { useState } from 'react'
+
+function useLocalStorage(anahtar, baslangic) {
+  const [deger, setDeger] = useState(() => {
+    const kayitli = localStorage.getItem(anahtar)
+    return kayitli ? JSON.parse(kayitli) : baslangic
+  })
+
+  const kaydet = (yeniDeger) => {
+    setDeger(yeniDeger)
+    localStorage.setItem(anahtar, JSON.stringify(yeniDeger))
+  }
+
+  return [deger, kaydet]
+}
+
+export default useLocalStorage</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ Herhangi bir component'te kullanım</span></div>
+          <pre><code class="language-jsx">import useLocalStorage from '../hooks/useLocalStorage'
+
+function Profil() {
+  const [kullanici, setKullanici] = useLocalStorage('kullanici', {
+    ad: '', email: ''
+  })
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hoş geldin, {kullanici.ad}&lt;/h1&gt;
+      &lt;input
+        value={kullanici.ad}
+        onChange={e =&gt; setKullanici({ ...kullanici, ad: e.target.value })}
+        placeholder="Adını gir"
+      /&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌐 Context API — Global State (Sepet, Kullanıcı)</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ src/context/AppContext.js</span></div>
+          <pre><code class="language-jsx">import { createContext, useContext, useState } from 'react'
+
+const AppContext = createContext()
+
+export function AppProvider({ children }) {
+  const [sepet, setSepet] = useState([])
+
+  const sepeteEkle = (urun) => setSepet(prev => [...prev, urun])
+  const sepettenCikar = (id) => setSepet(prev => prev.filter(u => u.id !== id))
+
+  return (
+    &lt;AppContext.Provider value={{ sepet, sepeteEkle, sepettenCikar }}&gt;
+      {children}
+    &lt;/AppContext.Provider&gt;
+  )
+}
+
+export const useApp = () =&gt; useContext(AppContext)</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ index.js — Provider'ı sar</span></div>
+          <pre><code class="language-jsx">import { AppProvider } from './context/AppContext'
+
+root.render(
+  &lt;AppProvider&gt;
+    &lt;App /&gt;
+  &lt;/AppProvider&gt;
+)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 7 -->
+    <section class="section" id="gun7">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(234,179,8,.12);color:#fde68a;">
+          <span class="num">07</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>GitHub Pages'e Deploy</h2>
+          <p>Uygulamanı dünyaya aç — ücretsiz, sunucusuz</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🚀 Deployment Adımları</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>gh-pages paketini kur</h4>
+              <div class="terminal" style="margin-top:8px">
+                <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+                <pre><span class="cmd">npm install -D gh-pages</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>package.json'u güncelle</h4>
+              <div class="code-wrap" style="margin-top:8px">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">JSON — package.json</span></div>
+                <pre><code class="language-json">{
+  "homepage": "https://KULLANICI_ADIN.github.io/benim-app",
+  "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Deploy et</h4>
+              <div class="terminal" style="margin-top:8px">
+                <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal</span></div>
+                <pre><span class="cmd">npm run deploy</span>
+<span class="comment">→ Build alınır → GitHub'a yüklenir → Canlı!</span>
+<span class="comment">→ URL: https://kullanici_adin.github.io/benim-app</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ Otomatik Deploy (Her push'ta güncellenir)</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">YAML — .github/workflows/deploy.yml</span></div>
+          <pre><code class="language-yaml">name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build
+      - uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build</code></pre>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">🎯</span>
+          <div>Bu dosyayı bir kez oluşturduktan sonra, <code>git push</code> yapman yeterli. GitHub otomatik build alır ve siteyi günceller.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 8 -->
+    <section class="section" id="gun8">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(34,197,94,.12);color:#86efac;">
+          <span class="num">08</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Mobil UX Detayları</h2>
+          <p>iOS ve Android'e özel ince ayarlar</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📐 iOS Safe Area — Çentik ve Home Bar</h3>
+        <div class="phone-row">
+          <div>
+            <div class="phone">
+              <div class="phone-screen" style="background:#f2f2f7">
+                <div style="background:#000;color:#fff;padding:14px 16px 10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between">
+                  <span style="font-size:11px">9:41</span>
+                  <span>📱 App</span>
+                  <span style="font-size:11px">●●●</span>
+                </div>
+                <div style="flex:1;padding:12px;font-size:11px">
+                  <div style="background:white;border-radius:10px;padding:10px;margin-bottom:8px">İçerik alanı</div>
+                  <div style="background:white;border-radius:10px;padding:10px;margin-bottom:8px">Güvenli bölge</div>
+                  <div style="background:white;border-radius:10px;padding:10px">içerik buraya</div>
+                </div>
+                <div style="background:white;border-top:1px solid #e5e5ea;padding:8px 0 16px;display:flex">
+                  <div class="phone-nav-item active" style="flex:1;display:flex;flex-direction:column;align-items:center;font-size:9px;color:#007AFF"><span style="font-size:16px">🏠</span>Ana</div>
+                  <div class="phone-nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;font-size:9px;color:#8E8E93"><span style="font-size:16px">🔍</span>Ara</div>
+                  <div class="phone-nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;font-size:9px;color:#8E8E93"><span style="font-size:16px">👤</span>Profil</div>
+                </div>
+                <div style="background:white;height:20px;display:flex;align-items:center;justify-content:center">
+                  <div style="width:100px;height:4px;background:#000;border-radius:2px"></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-label">Safe Area</div>
+          </div>
+          <div style="flex:1;min-width:200px">
+            <div class="code-wrap" style="margin:0">
+              <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">CSS — Safe Area</span></div>
+              <pre><code class="language-css">.header {
+  padding-top: calc(
+    20px + env(safe-area-inset-top)
+  );
+}
+
+.alt-nav {
+  padding-bottom: env(
+    safe-area-inset-bottom
+  );
+}
+
+/* Yatay scroll kenarları */
+.content {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>👆 Touch Feedback</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ Tailwind ile Touch Efektleri</span></div>
+          <pre><code class="language-jsx">// Tıklanınca hafif küçülür — profesyonel his
+&lt;button className="active:scale-95 transition-transform
+                   select-none cursor-pointer"&gt;
+  Tıkla
+&lt;/button&gt;
+
+// iOS'ta mavi flash'ı kaldır
+const style = {
+  WebkitTapHighlightColor: 'transparent'
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⏳ Skeleton Loading — Profesyonel Yükleme Ekranı</h3>
+        <div class="grid2">
+          <div>
+            <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Normal "Yükleniyor..." yerine:</div>
+            <div style="background:#f2f2f7;border-radius:12px;padding:12px">
+              <div style="background:#e5e5ea;height:80px;border-radius:8px;margin-bottom:8px;animation:pulse 1.5s infinite"></div>
+              <div style="background:#e5e5ea;height:14px;border-radius:4px;width:75%;margin-bottom:6px"></div>
+              <div style="background:#e5e5ea;height:12px;border-radius:4px;width:50%"></div>
+            </div>
+          </div>
+          <div class="code-wrap" style="margin:0">
+            <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ Skeleton</span></div>
+            <pre><code class="language-jsx">function KartSkeleton() {
+  return (
+    &lt;div className="bg-white rounded-2xl
+                    overflow-hidden mx-4 mb-4
+                    animate-pulse"&gt;
+      &lt;div className="w-full h-48 bg-gray-200" /&gt;
+      &lt;div className="p-4"&gt;
+        &lt;div className="h-5 bg-gray-200
+                        rounded w-3/4 mb-3" /&gt;
+        &lt;div className="h-4 bg-gray-200
+                        rounded w-1/2" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 9 -->
+    <section class="section" id="gun9">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(6,182,212,.12);color:#67e8f9;">
+          <span class="num">09</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Claude Code ile Hızlı Geliştirme</h2>
+          <p>AI destekli geliştirme — saatler değil dakikalar</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🤖 Claude Code'a Nasıl Komut Verirsin?</h3>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:16px">Terminale yaz, Claude Code yapsın. Net ve spesifik komutlar ver:</p>
+
+        <div class="terminal">
+          <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Örnek Komutlar</span></div>
+          <pre><span class="comment"># Sayfa oluştur</span>
+<span class="cmd">"src/pages/AnaSayfa.js dosyasına Tailwind CSS kullanarak
+ mobil uyumlu ürün listesi sayfası yaz. Üstte arama çubuğu,
+ altında grid kart listesi. Veriler mock data olsun."</span>
+
+<span class="comment"># Component güncelle</span>
+<span class="cmd">"AltNav.js'deki navigasyona aktif tab için
+ animasyonlu indicator ekle"</span>
+
+<span class="comment"># Hata çöz</span>
+<span class="cmd">"npm start çalıştırınca şu hata geliyor: [HATA]
+ Nasıl düzeltirim?"</span>
+
+<span class="comment"># Deploy</span>
+<span class="cmd">"Uygulamayı GitHub Pages'e deploy etmek istiyorum.
+ package.json ve workflow dosyasını hazırla."</span></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💡 Sunucusuz App Fikirleri</h3>
+        <div class="checklist">
+          <div class="check-item">Alışveriş listesi (LocalStorage)</div>
+          <div class="check-item">Not defteri / günlük (LocalStorage)</div>
+          <div class="check-item">Bütçe ve harcama takibi (LocalStorage)</div>
+          <div class="check-item">Quiz ve test uygulaması (JSON dosyası)</div>
+          <div class="check-item">Yemek tarifi uygulaması (JSON dosyası)</div>
+          <div class="check-item">Takvim ve hatırlatıcı (LocalStorage + Notification API)</div>
+          <div class="check-item">Portfolyo ve CV sitesi (Statik içerik)</div>
+          <div class="check-item">Fotoğraf galerisi (LocalStorage)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📁 Profesyonel Proje Yapısı</h3>
+        <div class="file-tree">
+<span class="folder">src/</span>
+├── <span class="folder">assets/</span>
+│   └── <span class="folder">images/</span>
+├── <span class="folder">components/</span>
+│   ├── <span class="file">AltNav.js</span>       <span class="comment">← Alt navigasyon</span>
+│   ├── <span class="file">Header.js</span>       <span class="comment">← Üst bar</span>
+│   ├── <span class="file">Kart.js</span>         <span class="comment">← Kart bileşeni</span>
+│   └── <span class="file">Loading.js</span>      <span class="comment">← Skeleton/spinner</span>
+├── <span class="folder">context/</span>
+│   └── <span class="file">AppContext.js</span>    <span class="comment">← Global state</span>
+├── <span class="folder">hooks/</span>
+│   └── <span class="file">useLocalStorage.js</span>
+├── <span class="folder">pages/</span>
+│   ├── <span class="file">AnaSayfa.js</span>
+│   ├── <span class="file">Detay.js</span>
+│   ├── <span class="file">Profil.js</span>
+│   └── <span class="file">Arama.js</span>
+├── <span class="folder">utils/</span>
+│   └── <span class="file">helpers.js</span>
+├── <span class="file">App.js</span>
+└── <span class="file">index.js</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 10 -->
+    <section class="section" id="gun10">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(59,130,246,.12);color:#93c5fd;">
+          <span class="num">10</span>
+          <span>Gün</span>
+        </div>
+        <div>
+          <h2>Test, Optimize ve Canlıya Al</h2>
+          <p>Son kontroller — uygulamanı dünyaya aç</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>✅ Production Kontrol Listesi</h3>
+        <div class="checklist">
+          <div class="check-item">Tüm sayfalar mobilde test edildi</div>
+          <div class="check-item">iOS Safari'de test edildi</div>
+          <div class="check-item">Android Chrome'da test edildi</div>
+          <div class="check-item">Ana ekrana ekleme test edildi</div>
+          <div class="check-item">Offline çalışıyor (uçak modu test)</div>
+          <div class="check-item">Yükleme hızı 3 saniyenin altında</div>
+          <div class="check-item">Tüm ikonlar yükleniyor</div>
+          <div class="check-item">manifest.json doğru yapılandırıldı</div>
+          <div class="check-item">Service worker aktif</div>
+          <div class="check-item">GitHub Pages canlı ve erişilebilir</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚡ Performans İpuçları</h3>
+        <div class="code-wrap">
+          <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">⚛️ Performans Teknikleri</span></div>
+          <pre><code class="language-jsx">// 1. Resimleri lazy load et
+&lt;img loading="lazy" src={resim} alt={baslik} /&gt;
+
+// 2. Büyük sayfaları geç yükle (code splitting)
+import { lazy, Suspense } from 'react'
+
+const AgirSayfa = lazy(() =&gt; import('./pages/AgirSayfa'))
+
+&lt;Suspense fallback={&lt;div&gt;Yükleniyor...&lt;/div&gt;}&gt;
+  &lt;AgirSayfa /&gt;
+&lt;/Suspense&gt;
+
+// 3. Smooth scroll ve iOS performansı
+// index.css'e ekle:
+// * { -webkit-overflow-scrolling: touch; }
+// body { overscroll-behavior-y: none; }</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLK 3 KOMUT -->
+    <section class="section" id="ilk3">
+      <div class="section-header">
+        <div class="day-badge" style="background:rgba(99,102,241,.15);color:#a78bfa;">
+          <span style="font-size:22px">⚡</span>
+        </div>
+        <div>
+          <h2>Hemen Başla — İlk 3 Komut</h2>
+          <p>Şu an bu sayfayı okuyorsan, şu 3 komutu çalıştır</p>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="terminal-title">Terminal — Başlangıç</span></div>
+        <pre><span class="comment"># 1. Projeyi oluştur</span>
+<span class="cmd">npx create-react-app benim-app --template cra-template-pwa</span>
+
+<span class="comment"># 2. Klasöre gir</span>
+<span class="cmd">cd benim-app</span>
+
+<span class="comment"># 3. Başlat</span>
+<span class="cmd">npm start</span>
+
+<span class="comment">→ Tarayıcı açıldığında ilk React uygulamana bakıyorsun!</span>
+<span class="comment">→ Artık Gün 1'desin. Her gün bir adım. 10 gün sonra canlıda.</span></pre>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">🚀</span>
+        <div><strong>Takıldığında ne yapacaksın?</strong> Claude Code terminalini aç, ne hata aldığını veya ne yapmak istediğini yaz. Kod otomatik yazılır, düzeltilir, deploy edilir.</div>
+      </div>
+
+      <div style="margin-top:48px;padding:32px;background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(167,139,250,.08));border:1px solid rgba(99,102,241,.3);border-radius:20px;text-align:center">
+        <div style="font-size:40px;margin-bottom:12px">🎯</div>
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:8px">10 gün sonra sende de canlı bir app olacak</h3>
+        <p style="font-size:15px;color:var(--text2)">iOS ve Android'de çalışan, GitHub Pages'te yayında, ücretsiz, sunucusuz.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yukarı">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+  // Sidebar toggle (mobile)
+  function toggleSidebar() {
+    const s = document.getElementById('sidebar')
+    const o = document.getElementById('overlay')
+    s.classList.toggle('open')
+    o.classList.toggle('show')
+  }
+
+  // Scroll to section
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    // close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open')
+    document.getElementById('overlay').classList.remove('show')
+  }
+
+  // Active nav link on scroll
+  const sections = ['hero','karar','ozet','gun1','gun2','gun3','gun4','gun5','gun6','gun7','gun8','gun9','gun10','ilk3']
+  const navLinks = document.querySelectorAll('.nav-link')
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'))
+        const active = document.querySelector(`.nav-link[onclick*="${entry.target.id}"]`)
+        active?.classList.add('active')
+      }
+    })
+  }, { rootMargin: '-30% 0px -60% 0px' })
+
+  sections.forEach(id => {
+    const el = document.getElementById(id)
+    if (el) observer.observe(el)
+  })
+
+  // Scroll top button
+  const scrollTopBtn = document.getElementById('scrollTop')
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400)
+  })
+</script>
+</body>
+</html>
